@@ -1,0 +1,12 @@
+<?php
+require_once __DIR__ . '/../app/bootstrap.php';
+require_once __DIR__ . '/../app/layout.php';
+require_auth();
+$empresaId=current_empresa_id();$aulaId=(int)getv('aula_id');$aula=one('SELECT * FROM aulas WHERE id=? AND empresa_id=?',[$aulaId,$empresaId]);if(!$aula){flash('danger','Aula não encontrada.');redirect('aulas.php');}
+if(is_post()){csrf_validate();$alunoId=(int)post('aluno_id');$data=post('data_aula')?:date('Y-m-d');if($alunoId){$existe=one('SELECT id FROM aula_inscricoes WHERE empresa_id=? AND aula_id=? AND aluno_id=? AND data_aula=?',[$empresaId,$aulaId,$alunoId,$data]);if(!$existe){exec_sql('INSERT INTO aula_inscricoes (empresa_id,aula_id,aluno_id,data_aula,status,criado_em) VALUES (?,?,?,?,"inscrito",NOW())',[$empresaId,$aulaId,$alunoId,$data]);flash('success','Aluno inscrito.');}}redirect('aula_inscricoes.php?aula_id='.$aulaId);}
+$alunos=all_rows('SELECT id,nome FROM alunos WHERE empresa_id=? AND status="ativo" ORDER BY nome',[$empresaId]);$inscritos=all_rows('SELECT ai.*,a.nome aluno_nome FROM aula_inscricoes ai INNER JOIN alunos a ON a.id=ai.aluno_id WHERE ai.empresa_id=? AND ai.aula_id=? ORDER BY ai.data_aula DESC,a.nome LIMIT 100',[$empresaId,$aulaId]);
+render_header('Inscrições da aula','aulas');
+?>
+<div class="card-soft mb-3"><div class="card-body"><h2 class="h5"><?= e($aula['nome']) ?></h2><form method="post" class="row g-2 align-items-end"><?= csrf_field() ?><div class="col-md-5"><label class="form-label">Aluno</label><select name="aluno_id" class="form-select" required><option value="">Selecione</option><?php foreach($alunos as $a): ?><option value="<?= (int)$a['id'] ?>"><?= e($a['nome']) ?></option><?php endforeach; ?></select></div><div class="col-md-3"><label class="form-label">Data</label><input type="date" name="data_aula" class="form-control" value="<?= e(date('Y-m-d')) ?>"></div><div class="col-md-2"><button class="btn btn-primary w-100">Inscrever</button></div></form></div></div>
+<div class="card-soft"><div class="card-body table-responsive"><table class="table"><thead><tr><th>Data</th><th>Aluno</th><th>Status</th></tr></thead><tbody><?php foreach($inscritos as $i): ?><tr><td><?= date_br($i['data_aula']) ?></td><td><?= e($i['aluno_nome']) ?></td><td><?= status_badge($i['status']) ?></td></tr><?php endforeach; if(!$inscritos): ?><tr><td colspan="3" class="text-muted">Nenhuma inscrição.</td></tr><?php endif; ?></tbody></table></div></div>
+<?php render_footer(); ?>

@@ -1,0 +1,9 @@
+<?php
+require_once __DIR__ . '/../app/bootstrap.php';
+require_auth();
+$empresaId=current_empresa_id();$id=(int)getv('id');
+$c=one('SELECT c.*, e.nome empresa_nome, ua.nome abriu, uf.nome fechou FROM caixas c INNER JOIN empresas e ON e.id=c.empresa_id INNER JOIN usuarios ua ON ua.id=c.usuario_abertura_id LEFT JOIN usuarios uf ON uf.id=c.usuario_fechamento_id WHERE c.id=? AND c.empresa_id=?',[$id,$empresaId]);
+if(!$c){echo 'Caixa não encontrado.';exit;}
+$vendas=all_rows('SELECT forma_pagamento, COUNT(*) qtd, SUM(total) total FROM vendas WHERE empresa_id=? AND caixa_id=? AND status="pago" GROUP BY forma_pagamento',[$empresaId,$id]);
+?>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fechamento de caixa</title><?= icon_head_tags('#0d6efd') ?><link rel="stylesheet" href="<?= e(url('assets/css/app.css')) ?>?v=<?= e(APP_VERSION) ?>"></head><body><div class="receipt"><h2><?= e($c['empresa_nome']) ?></h2><div>Fechamento de caixa #<?= $id ?></div><div class="line"></div><p>Aberto: <?= datetime_br($c['aberto_em']) ?><br>Fechado: <?= datetime_br($c['fechado_em']) ?><br>Aberto por: <?= e($c['abriu']) ?><br>Fechado por: <?= e($c['fechou']?:'-') ?></p><div class="line"></div><table><tr><td>Saldo inicial</td><td style="text-align:right"><?= money($c['saldo_inicial']) ?></td></tr><?php foreach($vendas as $v): ?><tr><td><?= e($v['forma_pagamento']) ?> (<?= (int)$v['qtd'] ?>)</td><td style="text-align:right"><?= money($v['total']) ?></td></tr><?php endforeach; ?><tr><td><strong>Total vendas</strong></td><td style="text-align:right"><strong><?= money($c['total_vendas']) ?></strong></td></tr><tr><td><strong>Saldo final</strong></td><td style="text-align:right"><strong><?= money($c['saldo_final']) ?></strong></td></tr></table><div class="line"></div><p><?= e($c['observacao']) ?></p><button class="no-print" onclick="window.print()">Imprimir</button></div></body></html>

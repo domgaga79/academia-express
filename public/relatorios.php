@@ -1,0 +1,17 @@
+<?php
+require_once __DIR__ . '/../app/bootstrap.php';
+require_once __DIR__ . '/../app/layout.php';
+require_auth();
+$empresaId=current_empresa_id();$ini=getv('ini',date('Y-m-01'));$fim=getv('fim',date('Y-m-t'));
+$receita=one('SELECT COALESCE(SUM(valor-desconto+acrescimo),0) total FROM mensalidades WHERE empresa_id=? AND status="pago" AND data_pagamento BETWEEN ? AND ?',[$empresaId,$ini,$fim])['total']??0;
+$vendas=one('SELECT COALESCE(SUM(total),0) total FROM vendas WHERE empresa_id=? AND status="pago" AND DATE(criado_em) BETWEEN ? AND ?',[$empresaId,$ini,$fim])['total']??0;
+$inad=one('SELECT COALESCE(SUM(valor-desconto+acrescimo),0) total, COUNT(*) qtd FROM mensalidades WHERE empresa_id=? AND status="pendente" AND vencimento < CURDATE()',[$empresaId])?:['total'=>0,'qtd'=>0];
+$matriculas=one('SELECT COUNT(*) total FROM matriculas WHERE empresa_id=? AND data_inicio BETWEEN ? AND ?',[$empresaId,$ini,$fim])['total']??0;
+$freq=all_rows('SELECT DATE(criado_em) dia, COUNT(*) total FROM checkins WHERE empresa_id=? AND DATE(criado_em) BETWEEN ? AND ? GROUP BY DATE(criado_em) ORDER BY dia DESC LIMIT 31',[$empresaId,$ini,$fim]);
+$planos=all_rows('SELECT p.nome, COUNT(m.id) total FROM matriculas m INNER JOIN planos_academia p ON p.id=m.plano_id WHERE m.empresa_id=? AND m.data_inicio BETWEEN ? AND ? GROUP BY p.id,p.nome ORDER BY total DESC',[$empresaId,$ini,$fim]);
+render_header('Relatórios','relatorios');
+?>
+<div class="card-soft mb-3"><div class="card-body"><form class="row g-2 align-items-end"><div class="col-md-3"><label class="form-label">Início</label><input type="date" name="ini" class="form-control" value="<?= e($ini) ?>"></div><div class="col-md-3"><label class="form-label">Fim</label><input type="date" name="fim" class="form-control" value="<?= e($fim) ?>"></div><div class="col-md-2"><button class="btn btn-primary w-100">Filtrar</button></div><div class="col-md-2"><button type="button" onclick="window.print()" class="btn btn-outline-secondary w-100">Imprimir</button></div></form></div></div>
+<div class="row g-3 mb-3"><div class="col-6 col-xl-3"><?= card_metric('Mensalidades pagas',money($receita),'bi-cash-coin') ?></div><div class="col-6 col-xl-3"><?= card_metric('Vendas',money($vendas),'bi-cart-check') ?></div><div class="col-6 col-xl-3"><?= card_metric('Inadimplência',money($inad['total']),'bi-exclamation-octagon') ?></div><div class="col-6 col-xl-3"><?= card_metric('Matrículas',(string)$matriculas,'bi-person-plus') ?></div></div>
+<div class="row g-3"><div class="col-lg-6"><div class="card-soft"><div class="card-header">Frequência por dia</div><div class="card-body table-responsive"><table class="table table-sm"><thead><tr><th>Dia</th><th>Check-ins</th></tr></thead><tbody><?php foreach($freq as $f): ?><tr><td><?= date_br($f['dia']) ?></td><td><?= (int)$f['total'] ?></td></tr><?php endforeach; if(!$freq): ?><tr><td colspan="2" class="text-muted">Sem dados.</td></tr><?php endif; ?></tbody></table></div></div></div><div class="col-lg-6"><div class="card-soft"><div class="card-header">Planos mais vendidos</div><div class="card-body table-responsive"><table class="table table-sm"><thead><tr><th>Plano</th><th>Matrículas</th></tr></thead><tbody><?php foreach($planos as $p): ?><tr><td><?= e($p['nome']) ?></td><td><?= (int)$p['total'] ?></td></tr><?php endforeach; if(!$planos): ?><tr><td colspan="2" class="text-muted">Sem dados.</td></tr><?php endif; ?></tbody></table></div></div></div></div>
+<?php render_footer(); ?>

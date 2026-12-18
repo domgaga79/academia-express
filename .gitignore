@@ -1,0 +1,11 @@
+/app/config.php
+.env
+.env.*
+*.log
+error_log
+vendor/
+node_modules/
+uploads/
+backups/
+/database/*.sql
+!/database/schema.sql

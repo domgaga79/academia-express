@@ -1,0 +1,15 @@
+Options -Indexes
+DirectoryIndex index.php
+<IfModule mod_rewrite.c>
+RewriteEngine On
+# Route the domain root to the public front controller.
+RewriteRule ^$ public/index.php [L]
+# Preserve the public URL while serving PHP and assets internally.
+RewriteCond %{THE_REQUEST} \s/+public/([^?\s]*) [NC]
+RewriteRule ^public/(.*)$ /$1 [R=301,L,NE]
+RewriteRule ^(?:app|database|cgi-bin|academia_express)(?:/|$) - [F,NC]
+RewriteRule ^(?:\.env|\.git|.*\.(?:sql|log|bak|ini|zip))$ - [F,NC]
+RewriteRule ^(assets/.*|manifest\.json|service-worker\.js|favicon\.ico|favicon\.svg|apple-touch-icon\.png|icon-[0-9]+\.png)$ public/$1 [L]
+RewriteCond %{DOCUMENT_ROOT}/public/$1 -f
+RewriteRule ^([A-Za-z0-9_-]+\.php)$ public/$1 [L]
+</IfModule>
