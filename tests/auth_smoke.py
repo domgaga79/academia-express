@@ -63,6 +63,8 @@ SET @empresa = LAST_INSERT_ID();
 INSERT INTO usuarios (empresa_id,nome,email,senha_hash,role,status)
 VALUES (@empresa,'Admin CI','{EMAIL}','{password_hash}','admin','ativo'),
        (@empresa,'Inativo CI','{INACTIVE}','{password_hash}','admin','inativo');"""
+    if DEMO:
+        sql += "\n" + Path("tests/demo_fixture.sql").read_text()
     subprocess.run(["docker", "exec", "-i", os.environ["DB_CONTAINER"], "mariadb",
                     "-uci_schema", "-pci_only_not_a_secret", "ci_schema"],
                    input=sql, text=True, check=True)
@@ -93,7 +95,13 @@ def capture_screenshots(jar):
         context.add_cookies([{"name": c.name, "value": c.value, "url": BASE} for c in jar])
         assert page.goto(BASE + "/dashboard.php", wait_until="networkidle").status == 200
         assert page.url.endswith("/dashboard.php") and "Dashboard" in page.content()
+        assert page.locator(".sidebar").evaluate("(el) => getComputedStyle(el).position") in ("fixed", "sticky", "absolute", "relative"), "Original layout CSS unavailable"
+        assert page.request.get(BASE + "/assets/css/app.css").status == 200, "Original CSS not available"
         page.screenshot(path=str(out / "dashboard.jpg"), type="jpeg", quality=82)
+        for module, marker in [["alunos", "Aluno Demo Ana"], ["planos", "Plano Mensal"], ["mensalidades", "Aluno Demo"]]:
+            assert page.goto(BASE + "/" + module + ".php", wait_until="networkidle").status == 200
+            assert page.url.endswith("/" + module + ".php") and marker in page.content(), module
+            page.screenshot(path=str(out / (module + ".jpg")), type="jpeg", quality=76)
         browser.close()
 
 
