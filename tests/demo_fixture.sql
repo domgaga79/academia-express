@@ -7,3 +7,6 @@ INSERT INTO mensalidades (empresa_id,aluno_id,competencia,vencimento,valor,statu
 INSERT INTO checkins (empresa_id,aluno_id) VALUES (@empresa,@aluno),(@empresa,@aluno2);
 INSERT INTO professores (empresa_id,nome,especialidade) VALUES (@empresa,'Professor Demo','Musculacao');
 INSERT INTO treinos (empresa_id,aluno_id,titulo,objetivo,data_inicio) VALUES (@empresa,@aluno,'Treino Demo A','Condicionamento fisico',CURRENT_DATE);
+
+SET @plano=(SELECT MIN(id) FROM planos_academia WHERE empresa_id=@empresa);
+INSERT INTO matriculas (empresa_id,aluno_id,plano_id,data_inicio,data_fim,valor) VALUES (@empresa,@aluno,@plano,CURRENT_DATE,DATE_ADD(CURRENT_DATE,INTERVAL 30 DAY),99.90),(@empresa,@aluno2,@plano,CURRENT_DATE,DATE_ADD(CURRENT_DATE,INTERVAL 30 DAY),99.90);
