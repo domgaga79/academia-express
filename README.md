@@ -126,8 +126,18 @@ Capturas reais geradas em homologação isolada, com registros inteiramente fict
 
 ![Gestão de mensalidades — academia-express](docs/screenshots/mensalidades.jpg)
 
+### Treinos e acompanhamento
+
+![Treinos e acompanhamento — academia-express](docs/screenshots/treinos.jpg)
+
+### Relatórios gerenciais
+
+![Relatórios gerenciais — academia-express](docs/screenshots/relatorios.jpg)
+
 ### Acesso de demonstração
 
 ![Acesso de demonstração — academia-express](docs/screenshots/login.jpg)
 
 [Execução que gerou as capturas](https://github.com/domgaga79/academia-express/actions/runs/50483489070).
+
+[Execução das telas operacionais](https://github.com/domgaga79/academia-express/actions/runs/50483930768).
