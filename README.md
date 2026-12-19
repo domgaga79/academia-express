@@ -108,10 +108,26 @@ O workflow de autenticação permite gerar novas capturas pela opção **Run wor
 
 ## Telas do sistema
 
-Capturas reais do sistema em homologação, com banco descartável e sem dados de clientes. A tela de acesso abaixo mostra o modo normal (sem preenchimento automático). A captura do painel será adicionada quando os recursos visuais estiverem completos.
+Capturas reais geradas em homologação isolada, com registros inteiramente fictícios. O login de demonstração é preenchido automaticamente somente quando o modo de teste está habilitado. As imagens utilizam os arquivos CSS e JavaScript originais recuperados do sistema.
 
-### Tela de login
+### Painel principal
 
-![Login — academia express](docs/screenshots/login.jpg)
+![Painel principal — academia-express](docs/screenshots/dashboard.jpg)
 
-[Execução que gerou as imagens](https://github.com/domgaga79/academia-express/actions/runs/50482360722).
+### Cadastro de alunos
+
+![Cadastro de alunos — academia-express](docs/screenshots/alunos.jpg)
+
+### Planos de academia
+
+![Planos de academia — academia-express](docs/screenshots/planos.jpg)
+
+### Gestão de mensalidades
+
+![Gestão de mensalidades — academia-express](docs/screenshots/mensalidades.jpg)
+
+### Acesso de demonstração
+
+![Acesso de demonstração — academia-express](docs/screenshots/login.jpg)
+
+[Execução que gerou as capturas](https://github.com/domgaga79/academia-express/actions/runs/50483489070).
