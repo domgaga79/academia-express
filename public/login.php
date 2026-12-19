@@ -4,7 +4,7 @@ if (current_user()) {
     redirect('dashboard.php');
 }
 $erro = '';
-$email = 'admin@academiaexpress.com';
+$email = '';
 if (is_post()) {
     csrf_validate();
     $email = trim((string)post('email'));

@@ -97,3 +97,5 @@ O `manifest.json`, a tela de login, o layout interno e a área pública do aluno
 O GitHub Actions verifica a sintaxe dos arquivos PHP versionados com PHP 8.4. Essa checagem não executa a aplicação, não acessa banco de dados e não realiza deploy. A instalação e os fluxos de negócio precisam de homologação separada.
 
 O [workflow de schema MariaDB](https://github.com/domgaga79/academia-express/actions/workflows/schema-check.yml) verifica a importação das 20 tabelas em banco descartável, sem dados reais, além da ausência de contas iniciais. Consulte o status da execução antes de considerar a estrutura validada.
+
+O [workflow de autenticação HTTP](https://github.com/domgaga79/academia-express/actions/workflows/auth-check.yml) usa PHP e MariaDB descartáveis com contas fictícias para testar login, CSRF, bloqueio de usuário inativo, renovação da sessão, painel e logout. Não realiza deploy nem substitui a homologação dos módulos.
