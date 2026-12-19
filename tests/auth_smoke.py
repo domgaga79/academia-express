@@ -1,5 +1,5 @@
 """HTTP smoke tests. Run only inside an isolated GitHub Actions job."""
-import http.cookiejar
+from http.cookiejar import CookieJar
 import os
 from pathlib import Path
 import secrets
@@ -26,7 +26,7 @@ class Csrf(HTMLParser):
             self.token = fields.get("value")
 
 def client():
-    jar = http.cookiejar.CookieJar()
+    jar = CookieJar()
     return request.build_opener(NoRedirect(), request.HTTPCookieProcessor(jar)), jar
 
 def http(browser, path, data=None):
