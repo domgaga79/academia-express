@@ -1,10 +1,14 @@
 <?php
+// Credenciais publicas de exemplo: somente no ambiente de demonstracao.
+$bacuriDemo = getenv('BACURI_DEMO') === '1';
+$demoEmail = $bacuriDemo ? 'admin@academiaexpress.com' : '';
+$demoPass = $bacuriDemo ? 'admin123' : '';
 require_once __DIR__ . '/../app/bootstrap.php';
 if (current_user()) {
     redirect('dashboard.php');
 }
 $erro = '';
-$email = '';
+$email = $demoEmail;
 if (is_post()) {
     csrf_validate();
     $email = trim((string)post('email'));
@@ -50,10 +54,17 @@ if (is_post()) {
         </div>
         <div class="mb-3">
             <label class="form-label" for="login-senha">Senha</label>
-            <input id="login-senha" type="password" name="senha" class="form-control<?= $erro ? ' is-invalid' : '' ?>" required autocomplete="current-password" placeholder="Sua senha" aria-describedby="<?= $erro ? 'login-error' : '' ?>">
+            <input id="login-senha" type="password" name="senha" class="form-control<?= $erro ? ' is-invalid' : '' ?>" required autocomplete="current-password" placeholder="Sua senha" aria-describedby="<?= $erro ? 'login-error' : '' ?>" value="<?= htmlspecialchars($demoPass, ENT_QUOTES, 'UTF-8') ?>">
         </div>
         <button class="btn btn-primary w-100 py-2" type="submit"><i class="bi bi-box-arrow-in-right"></i> Entrar</button>
         
+            <?php if ($bacuriDemo): ?>
+            <div style="margin-top:16px;font-size:.85rem;line-height:1.5" role="note">
+                <strong>Acesso de demonstração</strong><br>
+                E-mail: <code><?= htmlspecialchars($demoEmail, ENT_QUOTES, 'UTF-8') ?></code><br>
+                Senha: <code><?= htmlspecialchars($demoPass, ENT_QUOTES, 'UTF-8') ?></code>
+            </div>
+        <?php endif; ?>
     </form>
 </div>
 </body>

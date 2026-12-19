@@ -99,3 +99,19 @@ O GitHub Actions verifica a sintaxe dos arquivos PHP versionados com PHP 8.4. Es
 O [workflow de schema MariaDB](https://github.com/domgaga79/academia-express/actions/workflows/schema-check.yml) verifica a importação das 20 tabelas em banco descartável, sem dados reais, além da ausência de contas iniciais. Consulte o status da execução antes de considerar a estrutura validada.
 
 O [workflow de autenticação HTTP](https://github.com/domgaga79/academia-express/actions/workflows/auth-check.yml) usa PHP e MariaDB descartáveis com contas fictícias para testar login, CSRF, bloqueio de usuário inativo, renovação da sessão, painel e logout. Não realiza deploy nem substitui a homologação dos módulos.
+
+## Acesso fácil à demonstração
+
+No ambiente de teste isolado, defina a variável `BACURI_DEMO=1` para exibir e preencher automaticamente o acesso de exemplo. O usuário deve existir no banco de demonstração; essa opção não cria contas nem muda senhas. Os dados de exemplo não devem ser usados em produção. Sem a variável, os campos ficam vazios.
+
+O workflow de autenticação permite gerar novas capturas pela opção **Run workflow**, usando um banco descartável e uma conta fictícia.
+
+## Telas do sistema
+
+Capturas reais do sistema em homologação, com banco descartável e sem dados de clientes. A tela de acesso abaixo mostra o modo normal (sem preenchimento automático). A captura do painel será adicionada quando os recursos visuais estiverem completos.
+
+### Tela de login
+
+![Login — academia express](docs/screenshots/login.jpg)
+
+[Execução que gerou as imagens](https://github.com/domgaga79/academia-express/actions/runs/50482360722).
