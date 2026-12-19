@@ -1,5 +1,9 @@
 # Academia Express
 
+**Site do projeto:** [academia.bacuridigital.com](https://academia.bacuridigital.com) · [Catálogo Bacuri Digital](https://github.com/domgaga79/bacuri-sistemas)
+
+> **Escopo deste repositório:** importação inicial parcial do código-fonte. A estrutura SQL foi extraída sem dados de produção; credenciais, dados pessoais e dependências adicionais não acompanham a publicação. A instalação completa ainda precisa ser validada.
+
 Versão 1.0.2 - pacote com chamada de ícones corrigida para raiz pública e subpastas.
 
 Sistema web completo inicial para controle de academia, estúdio, box, centro de treinamento ou personal trainer.
@@ -38,60 +42,17 @@ Sistema web completo inicial para controle de academia, estúdio, box, centro de
 - Área pública do aluno por token/QR Code
 - Logs de ações
 
-## Instalação
+## Instalação no ambiente de teste
 
-1. Crie um banco de dados MySQL/MariaDB.
-2. Importe o arquivo:
-
-```sql
-database/academia_express.sql
-```
-
-3. Edite o arquivo:
-
-```php
-app/config.php
-```
-
-Ajuste:
-
-```php
-define('DB_HOST', 'localhost');
-define('DB_NAME', 'nome_do_banco');
-define('DB_USER', 'usuario_do_banco');
-define('DB_PASS', 'senha_do_banco');
-```
-
-4. Envie as pastas `app`, `database` e `public` para o servidor.
-5. Aponte o domínio/subdomínio para a pasta `public`.
-
-Caso use subpasta, ajuste:
-
-```php
-define('APP_BASE_PATH', '/academia/public');
-```
-
-6. Acesse:
-
-```text
-/public/login.php
-```
+1. Prepare um ambiente PHP e MySQL/MariaDB compatível com os requisitos do projeto.
+2. Crie um banco vazio exclusivamente para teste e revise [database/schema.sql](database/schema.sql) antes de importá-lo. O arquivo contém estrutura selecionada; ajustes e dados iniciais podem ser necessários.
+3. Copie `app/config.example.php` para `app/config.php` e configure as credenciais localmente. Não comite o arquivo de configuração real.
+4. Configure a raiz pública conforme a estrutura da aplicação e valide autenticação, permissões e os módulos antes de qualquer implantação.
+5. Crie os usuários iniciais por um procedimento administrativo seguro; não reutilize credenciais de demonstração.
 
 ## Acesso inicial
 
-E-mail:
-
-```text
-admin@academiaexpress.com
-```
-
-Senha:
-
-```text
-123456
-```
-
-Troque a senha depois do primeiro acesso em **Usuários**.
+A importação não inclui contas pré-configuradas nem dados iniciais de produção. Crie usuários autorizados no ambiente de teste e defina senhas próprias.
 
 ## Observações importantes
 
