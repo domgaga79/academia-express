@@ -50,6 +50,7 @@ function logout_user(): void
 
 function require_auth(): void
 {
+    academia_demo_guard();
     if (!current_user()) {
         redirect('login.php');
     }
@@ -70,4 +71,73 @@ function can_manage(): bool
 {
     $user = current_user();
     return $user && in_array($user['role'], ['admin', 'gerente'], true);
+}
+
+
+// DEMO_READONLY_V1
+function academia_is_demo(): bool
+{
+    $u = current_user();
+    return $u &&
+        (
+            (int)$u['id'] === 2 ||
+            strtolower((string)$u['email']) === 'demo@academiaexpress.com'
+        );
+}
+
+function academia_demo_guard(): void
+{
+    if (!academia_is_demo()) return;
+
+    $u = current_user();
+
+    $allowed = [
+        'dashboard.php','alunos.php','aluno_view.php',
+        'aulas.php','avaliacoes.php','exercicios.php',
+        'mensalidades.php','planos.php','produtos.php',
+        'professores.php','treinos.php','treino_view.php',
+        'vendas.php','relatorios.php','caixa.php',
+        'imprimir_caixa.php','venda_recibo.php'
+    ];
+
+    if ((int)$u['id'] !== 2 ||
+        (int)$u['empresa_id'] !== 1 ||
+        strtolower((string)$u['email']) !== 'demo@academiaexpress.com' ||
+        !in_array($_SERVER['REQUEST_METHOD'] ?? '', ['GET','HEAD'], true) ||
+        !in_array(basename($_SERVER['SCRIPT_FILENAME'] ?? ''), $allowed, true)) {
+        http_response_code(403);
+        exit('Demonstracao: somente consulta.');
+    }
+
+    try {
+        if (db()->exec('SET SESSION TRANSACTION READ ONLY') === false) {
+            throw new RuntimeException('Readonly indisponivel');
+        }
+    } catch (Throwable $e) {
+        http_response_code(503);
+        exit('Demonstracao temporariamente indisponivel.');
+    }
+}
+
+
+// ACADEMIA_DEMO_LOGIN_V2
+function academia_demo_login(): bool
+{
+    $u = one(
+        "SELECT id,empresa_id FROM usuarios
+         WHERE id=2 AND empresa_id=1
+         AND email=? AND status='ativo' LIMIT 1",
+        ['demo@academiaexpress.com']
+    );
+
+    if (!$u || !empty($_SESSION['user_id'])) return false;
+
+    session_regenerate_id(true);
+
+    $_SESSION = [
+        'user_id'=>(int)$u['id'],
+        'empresa_id'=>(int)$u['empresa_id']
+    ];
+
+    return true;
 }

@@ -4,7 +4,7 @@ function render_header(string $title = APP_NAME, string $active = ''): void
     $user = current_user();
     $empresaNome = $user['empresa_nome'] ?? APP_NAME;
     $logo = $user['logo_url'] ?? '';
-    $cor = $user['cor_primaria'] ?? '#0d6efd';
+    $cor = '#16a34a';
     ?>
     <!doctype html>
     <html lang="pt-BR">
@@ -27,9 +27,11 @@ function render_header(string $title = APP_NAME, string $active = ''): void
         <?= icon_head_tags($cor) ?>
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-        <link rel="stylesheet" href="<?= e(url('assets/css/app.css')) ?>?v=<?= e(APP_VERSION) ?>">
+        <link rel="stylesheet" href="<?= e(url('assets/css/app.css')) ?>?v=<?= e(APP_VERSION) ?>-visual3">
         <style>:root{--brand:<?= e($cor) ?>;}</style>
-    </head>
+    <link rel="stylesheet" href="<?= e(url('assets/css/theme-v3.css')) ?>?v=3">
+<script src="<?= e(url('assets/js/theme-v3.js')) ?>?v=3"></script>
+</head>
     <body>
     <div class="app-shell">
         <aside class="sidebar" id="sidebar">
@@ -37,7 +39,7 @@ function render_header(string $title = APP_NAME, string $active = ''): void
                 <?php if ($logo): ?>
                     <img src="<?= e($logo) ?>" class="brand-logo" alt="Logo">
                 <?php else: ?>
-                    <img src="<?= e(url('assets/img/icon-96.png')) ?>" class="brand-logo" alt="Academia Express">
+                    <span class="brand-symbol" role="img" aria-label="Musculação">🏋️</span>
                 <?php endif; ?>
                 <div>
                     <div class="brand-title"><?= e($empresaNome) ?></div>
@@ -80,11 +82,15 @@ function render_header(string $title = APP_NAME, string $active = ''): void
                     <h1><?= e($title) ?></h1>
                     <small><?= e(date('d/m/Y H:i')) ?></small>
                 </div>
-                <div class="topbar-actions">
+                <div class="topbar-actions"><button type="button" class="bacuri-theme-toggle"
+id="bacuri-theme-toggle" aria-pressed="false"
+aria-label="Alternar tema claro e escuro">☾ Escuro</button>
                     <span class="user-chip"><i class="bi bi-person-circle"></i> <?= e($user['nome'] ?? '') ?></span>
                     <a class="btn btn-outline-danger btn-sm" href="<?= e(url('logout.php')) ?>"><i class="bi bi-box-arrow-right"></i> Sair</a>
                 </div>
-            </header>
+            </header><?php if (academia_is_demo()): ?>
+<div class="bacuri-demo-notice" role="status">Ambiente demonstrativo · Dados fictícios · Somente consulta</div>
+<?php endif; ?>
             <div class="page-body">
                 <?= flash_out() ?>
     <?php
@@ -103,7 +109,7 @@ function render_footer(): void
         <a href="<?= e(url('mensalidades.php')) ?>"><i class="bi bi-cash-coin"></i><span>Finanças</span></a>
     </nav>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="<?= e(url('assets/js/app.js')) ?>?v=<?= e(APP_VERSION) ?>"></script>
+    <script src="<?= e(url('assets/js/app.js')) ?>?v=<?= e(APP_VERSION) ?>-visual3"></script>
     </body>
     </html>
     <?php
