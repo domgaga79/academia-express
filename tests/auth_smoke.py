@@ -58,10 +58,10 @@ def seed():
         ["php", "-r", "echo password_hash(stream_get_contents(STDIN), PASSWORD_DEFAULT);"],
         input=PASSWORD.encode(), text=False).decode()
     assert "'" not in password_hash
-    sql = f"""INSERT INTO empresas (nome) VALUES ('Empresa ficticia');
+    sql = f"""INSERT INTO empresas (nome) VALUES ('Academia Express');
 SET @empresa = LAST_INSERT_ID();
 INSERT INTO usuarios (empresa_id,nome,email,senha_hash,role,status)
-VALUES (@empresa,'Admin CI','{EMAIL}','{password_hash}','admin','ativo'),
+VALUES (@empresa,'Demonstração','{EMAIL}','{password_hash}','admin','ativo'),
        (@empresa,'Inativo CI','{INACTIVE}','{password_hash}','admin','inativo');"""
     if DEMO:
         sql += "\n" + Path("tests/demo_fixture.sql").read_text()
@@ -102,14 +102,24 @@ def capture_screenshots(jar):
         assert page.url.endswith("/dashboard.php") and "Dashboard" in page.content()
         assert page.locator(".sidebar").evaluate("(el) => getComputedStyle(el).position") in ("fixed", "sticky", "absolute", "relative"), "Original layout CSS unavailable"
         assert page.request.get(BASE + "/assets/css/app.css").status == 200, "Original CSS not available"
+        def validate_brand():
+            assert page.locator(".brand-title").inner_text().strip() == "Academia Express"
+            assert page.locator(".sidebar .brand-symbol").is_visible()
+            assert "🏋" in page.locator(".sidebar .brand-symbol").inner_text()
+            assert "Demonstração" in page.locator("body").inner_text()
+            assert "Admin CI" not in page.locator("body").inner_text()
+
+        validate_brand()
         page.screenshot(path=str(out / "dashboard.jpg"), type="jpeg", quality=82)
         for module, marker in [["alunos", "Aluno Demo Ana"], ["planos", "Plano Mensal"], ["mensalidades", "Aluno Demo"]]:
             assert page.goto(BASE + "/" + module + ".php", wait_until="networkidle").status == 200
             assert page.url.endswith("/" + module + ".php") and marker in page.content(), module
+            validate_brand()
             page.screenshot(path=str(out / (module + ".jpg")), type="jpeg", quality=76)
         for module, marker in [["treinos","Treino Demo A"],["relatorios","Plano Mensal"]]:
             assert page.goto(BASE + "/" + module + ".php", wait_until="networkidle").status == 200
             assert page.url.endswith("/" + module + ".php") and marker in page.content(), module
+            validate_brand()
             page.screenshot(path=str(out / (module + ".jpg")), type="jpeg", quality=76, full_page=True)
         browser.close()
 
