@@ -39,7 +39,7 @@ function render_header(string $title = APP_NAME, string $active = ''): void
                 <?php if ($logo): ?>
                     <img src="<?= e($logo) ?>" class="brand-logo" alt="Logo">
                 <?php else: ?>
-                    <img class="brand-symbol" src="<?= e(url('assets/img/logo-academia-express.svg')) ?>?v=marca1" alt="Academia Express" style="object-fit:contain;background:none">
+                    <span class="brand-symbol" role="img" aria-label="Musculação">🏋️</span>
                 <?php endif; ?>
                 <div>
                     <div class="brand-title"><?= e($empresaNome) ?></div>
