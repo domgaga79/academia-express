@@ -63,11 +63,7 @@ function icon_head_tags(string $themeColor = '#0d6efd'): string
         '
         <link rel="manifest" href="' . e(url('manifest.json')) . '?v=' . e(APP_VERSION) . '">' .
         '
-        <link rel="icon" href="' . e(url('favicon.ico')) . '?v=' . e(APP_VERSION) . '" sizes="any">' .
-        '
-        <link rel="icon" type="image/svg+xml" href="' . e(url('favicon.svg')) . '?v=' . e(APP_VERSION) . '">' .
-        '
-        <link rel="shortcut icon" href="' . e(url('favicon.ico')) . '?v=' . e(APP_VERSION) . '">' .
+        <link rel="icon" type="image/svg+xml" href="' . e(url('favicon.svg')) . '?v=emoji2-' . e(APP_VERSION) . '">' .
         '
         <link rel="apple-touch-icon" sizes="180x180" href="' . e(url('apple-touch-icon.png')) . '?v=' . e(APP_VERSION) . '">' .
         '
