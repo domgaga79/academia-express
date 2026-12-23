@@ -37,7 +37,7 @@ $pageDescription = 'Sistema web para academias com alunos, planos, mensalidades,
     <meta property="og:type" content="website">
     <meta property="og:locale" content="pt_BR">
 
-    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=marca1">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=emoji2">
 
     <style>
         :root {
@@ -896,7 +896,7 @@ $pageDescription = 'Sistema web para academias com alunos, planos, mensalidades,
 <header class="topbar">
     <div class="page nav">
         <a href="#inicio" class="brand" aria-label="<?= htmlspecialchars($nomeSistema) ?>">
-            <img class="brand-icon" src="favicon.svg?v=marca1" alt="Academia Express" style="object-fit:contain;background:none">
+            <span class="brand-icon" role="img" aria-label="Musculação">🏋️</span>
             <span class="brand-text">
                 <strong><?= htmlspecialchars($nomeSistema) ?></strong>
                 <span>Gestão inteligente para academias</span>
