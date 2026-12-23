@@ -89,8 +89,13 @@ def capture_screenshots(jar):
         context.route("**/*", route)
         page = context.new_page()
         assert page.goto(BASE + "/login.php", wait_until="networkidle").status == 200
-        assert page.locator('input[name="email"]').input_value() == EMAIL
-        assert page.locator('input[name="senha"]').input_value() == PASSWORD
+        # Current login uses a dedicated demonstration button.
+        assert page.locator('input[name="email"]').is_visible()
+        assert page.locator('input[name="senha"]').is_visible()
+        assert page.locator('#btn-demo').is_visible()
+        assert "Experimentar" in page.locator('#btn-demo').inner_text()
+        assert page.locator('.login-brand').is_visible()
+        assert "🏋" in page.locator('.login-brand').inner_text()
         page.screenshot(path=str(out / "login.jpg"), type="jpeg", quality=82)
         context.add_cookies([{"name": c.name, "value": c.value, "url": BASE} for c in jar])
         assert page.goto(BASE + "/dashboard.php", wait_until="networkidle").status == 200
