@@ -890,6 +890,13 @@ $pageDescription = 'Sistema web para academias com alunos, planos, mensalidades,
             }
         }
     </style>
+    <meta property="og:image" content="https://academia.bacuridigital.com/assets/img/og-academia-express.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:alt" content="Academia Express - Gestão inteligente para academias">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://academia.bacuridigital.com/assets/img/og-academia-express.png">
 </head>
 <body>
 
