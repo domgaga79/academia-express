@@ -48,7 +48,7 @@ if (is_post()) {
 <div class="login-wrap">
     <form class="login-card" method="post" autocomplete="on">
         <?= csrf_field() ?>
-        <img class="brand-symbol login-brand" src="<?= e(url('assets/img/logo-academia-express.svg')) ?>?v=marca1" alt="Academia Express" style="object-fit:contain;background:none">
+        <span class="brand-symbol login-brand" role="img" aria-label="Musculação">🏋️</span>
         <h1>Academia Express</h1>
         <p>Controle alunos, mensalidades, treinos, avaliações e check-in.</p>
         <?php if ($erro): ?><div class="alert alert-danger" role="alert" id="login-error"><?= e($erro) ?></div><?php endif; ?>
