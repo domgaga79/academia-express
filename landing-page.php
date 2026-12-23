@@ -17,14 +17,7 @@ $mensagemWhatsapp = rawurlencode(
 $urlWhatsapp = "https://wa.me/{$telefoneWhatsapp}?text={$mensagemWhatsapp}";
 $urlLogin = 'login.php';
 
-// SVG inline para favicon/OG básico sem depender de arquivo externo.
-$faviconSvg = rawurlencode('
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <rect width="128" height="128" rx="28" fill="#101827"/>
-  <circle cx="64" cy="64" r="42" fill="#22c55e"/>
-  <path d="M36 67h56M46 54v26M82 54v26M25 59v16M103 59v16" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
-</svg>
-');
+// Favicon oficial da Academia Express.
 
 $pageTitle = "{$nomeSistema} — Controle completo para academias";
 $pageDescription = 'Sistema web para academias com alunos, planos, mensalidades, check-in, treinos, financeiro e painel administrativo.';
@@ -44,7 +37,7 @@ $pageDescription = 'Sistema web para academias com alunos, planos, mensalidades,
     <meta property="og:type" content="website">
     <meta property="og:locale" content="pt_BR">
 
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<?= $faviconSvg ?>">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg?v=marca1">
 
     <style>
         :root {
@@ -903,7 +896,7 @@ $pageDescription = 'Sistema web para academias com alunos, planos, mensalidades,
 <header class="topbar">
     <div class="page nav">
         <a href="#inicio" class="brand" aria-label="<?= htmlspecialchars($nomeSistema) ?>">
-            <span class="brand-icon">🏋️</span>
+            <img class="brand-icon" src="favicon.svg?v=marca1" alt="Academia Express" style="object-fit:contain;background:none">
             <span class="brand-text">
                 <strong><?= htmlspecialchars($nomeSistema) ?></strong>
                 <span>Gestão inteligente para academias</span>
