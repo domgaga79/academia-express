@@ -138,7 +138,7 @@ Capturas reais geradas em homologação isolada, com registros inteiramente fict
 
 ![Acesso de demonstração — academia-express](docs/screenshots/login.jpg?v=20261223-1429b85)
 
-[Execução que gerou as capturas](https://github.com/domgaga79/academia-express/actions/runs/50483489070).
+[Execução que gerou as capturas](https://github.com/domgaga79/academia-express/actions/runs/51338424879).
 
 [Execução das telas operacionais](https://github.com/domgaga79/academia-express/actions/runs/50483930768).
 
