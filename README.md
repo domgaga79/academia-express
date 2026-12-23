@@ -112,31 +112,31 @@ Capturas reais geradas em homologação isolada, com registros inteiramente fict
 
 ### Painel principal
 
-![Painel principal — academia-express](docs/screenshots/dashboard.jpg)
+![Painel principal — academia-express](docs/screenshots/dashboard.jpg?v=20261223-1429b85)
 
 ### Cadastro de alunos
 
-![Cadastro de alunos — academia-express](docs/screenshots/alunos.jpg)
+![Cadastro de alunos — academia-express](docs/screenshots/alunos.jpg?v=20261223-1429b85)
 
 ### Planos de academia
 
-![Planos de academia — academia-express](docs/screenshots/planos.jpg)
+![Planos de academia — academia-express](docs/screenshots/planos.jpg?v=20261223-1429b85)
 
 ### Gestão de mensalidades
 
-![Gestão de mensalidades — academia-express](docs/screenshots/mensalidades.jpg)
+![Gestão de mensalidades — academia-express](docs/screenshots/mensalidades.jpg?v=20261223-1429b85)
 
 ### Treinos e acompanhamento
 
-![Treinos e acompanhamento — academia-express](docs/screenshots/treinos.jpg)
+![Treinos e acompanhamento — academia-express](docs/screenshots/treinos.jpg?v=20261223-1429b85)
 
 ### Relatórios gerenciais
 
-![Relatórios gerenciais — academia-express](docs/screenshots/relatorios.jpg)
+![Relatórios gerenciais — academia-express](docs/screenshots/relatorios.jpg?v=20261223-1429b85)
 
 ### Acesso de demonstração
 
-![Acesso de demonstração — academia-express](docs/screenshots/login.jpg)
+![Acesso de demonstração — academia-express](docs/screenshots/login.jpg?v=20261223-1429b85)
 
 [Execução que gerou as capturas](https://github.com/domgaga79/academia-express/actions/runs/50483489070).
 
