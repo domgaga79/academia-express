@@ -110,7 +110,190 @@ function render_footer(): void
     </nav>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="<?= e(url('assets/js/app.js')) ?>?v=<?= e(APP_VERSION) ?>-visual3"></script>
-    </body>
+
+<?php if (academia_is_demo()): ?>
+<!-- ACADEMIA_DEMO_POPUP_V3 -->
+<style>
+#academiaDemoPopup .modal-content{
+    border:0;
+    border-radius:20px;
+    box-shadow:0 20px 60px rgba(0,0,0,.22);
+}
+#academiaDemoPopup .modal-dialog{
+    max-width:390px;
+}
+#academiaDemoPopup .modal-body{
+    padding:30px 24px;
+    text-align:center;
+}
+#academiaDemoPopup .demo-popup-icon{
+    width:64px;
+    height:64px;
+    display:grid;
+    place-items:center;
+    margin:0 auto 20px;
+    border-radius:50%;
+    background:#dcfce7;
+    color:#16a34a;
+    font-size:30px;
+}
+#academiaDemoPopup .demo-popup-title{
+    font-size:19px;
+    font-weight:600;
+    line-height:1.5;
+    margin-bottom:24px;
+}
+#academiaDemoPopup .demo-popup-button{
+    width:100%;
+    padding:11px;
+    border:0;
+    border-radius:10px;
+    background:#16a34a;
+    color:#fff;
+    font-weight:600;
+}
+#academiaDemoPopup .demo-popup-button:hover{
+    background:#15803d;
+}
+</style>
+
+<div class="modal fade" id="academiaDemoPopup"
+     tabindex="-1" aria-hidden="true"
+     aria-labelledby="academiaDemoPopupTitle">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="demo-popup-icon">
+                    <i class="bi bi-shield-check"
+                       aria-hidden="true"></i>
+                </div>
+                <h2 class="demo-popup-title"
+                    id="academiaDemoPopupTitle">
+                    Demonstração: somente consulta.
+                </h2>
+                <button type="button"
+                        class="demo-popup-button"
+                        data-bs-dismiss="modal">
+                    Entendi
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+(function () {
+    'use strict';
+
+    const allowed = new Set([
+        'dashboard.php',
+        'alunos.php',
+        'aluno_view.php',
+        'aulas.php',
+        'avaliacoes.php',
+        'exercicios.php',
+        'mensalidades.php',
+        'planos.php',
+        'produtos.php',
+        'professores.php',
+        'treinos.php',
+        'treino_view.php',
+        'vendas.php',
+        'relatorios.php',
+        'caixa.php',
+        'imprimir_caixa.php',
+        'venda_recibo.php',
+        'logout.php'
+    ]);
+
+    const message = 'Demonstração: somente consulta.';
+
+    function showDemoPopup() {
+        const el = document.getElementById(
+            'academiaDemoPopup'
+        );
+
+        if (el && window.bootstrap && bootstrap.Modal) {
+            bootstrap.Modal.getOrCreateInstance(el).show();
+        } else {
+            window.alert(message);
+        }
+    }
+
+    function blocked(event) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        showDemoPopup();
+    }
+
+    function allowedURL(value) {
+        try {
+            const target = new URL(value, location.href);
+
+            if (target.origin !== location.origin) {
+                return true;
+            }
+
+            const page = target.pathname.split('/').pop();
+
+            if (!page || !page.endsWith('.php')) {
+                return true;
+            }
+
+            return allowed.has(page);
+        } catch (error) {
+            return false;
+        }
+    }
+
+    document.addEventListener('submit', function (event) {
+        const form = event.target;
+
+        if (!(form instanceof HTMLFormElement)) {
+            return;
+        }
+
+        const submitter = event.submitter;
+
+        const method = (
+            (submitter && submitter.getAttribute('formmethod'))
+            || form.getAttribute('method')
+            || 'GET'
+        ).toUpperCase();
+
+        const action =
+            (submitter && submitter.getAttribute('formaction'))
+            || form.action
+            || location.href;
+
+        if (method !== 'GET' || !allowedURL(action)) {
+            blocked(event);
+        }
+    }, true);
+
+    document.addEventListener('click', function (event) {
+        if (!(event.target instanceof Element)) {
+            return;
+        }
+
+        const link = event.target.closest('a[href]');
+
+        if (!link) return;
+
+        const href = link.getAttribute('href');
+
+        if (!href || href.startsWith('#')) return;
+
+        if (!allowedURL(href)) {
+            blocked(event);
+        }
+    }, true);
+
+})();
+</script>
+<?php endif; ?>
+
+</body>
     </html>
     <?php
 }

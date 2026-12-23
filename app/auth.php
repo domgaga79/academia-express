@@ -106,7 +106,79 @@ function academia_demo_guard(): void
         !in_array($_SERVER['REQUEST_METHOD'] ?? '', ['GET','HEAD'], true) ||
         !in_array(basename($_SERVER['SCRIPT_FILENAME'] ?? ''), $allowed, true)) {
         http_response_code(403);
-        exit('Demonstracao: somente consulta.');
+        // ACADEMIA_DEMO_POPUP_V3
+        header('Content-Type: text/html; charset=UTF-8');
+        header('Cache-Control: no-store');
+        $back = htmlspecialchars(
+            url('dashboard.php'),
+            ENT_QUOTES,
+            'UTF-8'
+        );
+        echo <<<HTML
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Academia Express</title>
+<style>
+*{box-sizing:border-box}
+body{
+    margin:0;
+    min-height:100vh;
+    display:grid;
+    place-items:center;
+    padding:20px;
+    background:#17251f;
+    font-family:system-ui,sans-serif;
+}
+.demo-box{
+    width:min(100%,400px);
+    background:#fff;
+    border-radius:20px;
+    padding:32px 24px;
+    text-align:center;
+    box-shadow:0 20px 60px #0004;
+}
+.demo-icon{
+    display:grid;
+    place-items:center;
+    margin:0 auto 20px;
+    width:64px;
+    height:64px;
+    border-radius:50%;
+    background:#dcfce7;
+    color:#16a34a;
+    font-size:32px;
+}
+h2{
+    font-size:19px;
+    color:#17251f;
+    margin:0 0 24px;
+    font-weight:600;
+}
+.demo-button{
+    display:block;
+    background:#16a34a;
+    color:#fff;
+    text-decoration:none;
+    padding:12px;
+    border-radius:10px;
+    font-weight:600;
+}
+</style>
+</head>
+<body>
+<section class="demo-box" role="alertdialog"
+aria-modal="true" aria-labelledby="demo-title">
+<div class="demo-icon" aria-hidden="true">ⓘ</div>
+<h2 id="demo-title">Demonstração: somente consulta.</h2>
+<a class="demo-button" href="$back">Entendi</a>
+</section>
+</body>
+</html>
+HTML;
+        exit;
     }
 
     try {
